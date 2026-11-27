@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme {
+  --font-script: "Great Vibes", cursive;
+  --font-display: "Cinzel", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+
+  --color-navy-950: #050d1a;
+  --color-navy-900: #071324;
+  --color-navy-800: #0d1f38;
+  --color-navy-700: #142c4c;
+
+  --color-gold-100: #fbf3de;
+  --color-gold-200: #f2d9a0;
+  --color-gold-300: #e5c37c;
+  --color-gold-400: #d4af6a;
+  --color-gold-500: #b89149;
+  --color-gold-600: #8c6a2b;
+
+  --color-ivory-50: #fdfbf7;
+  --color-ivory-100: #faf6ee;
+  --color-ivory-200: #f2eadb;
+  --color-ivory-300: #e3d6be;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #071324;
+    color: #f7f1e3;
+    font-family: "Cormorant Garamond", Georgia, serif;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+.font-script {
+  font-family: "Great Vibes", cursive;
+}
+
+.font-display {
+  font-family: "Cinzel", Georgia, serif;
+}
+
+.font-serif-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+/* Subtle champagne gold foil shimmer for calligraphy and ceremonial titles */
+@keyframes goldShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.text-gold-shimmer {
+  background-image: linear-gradient(
+    110deg,
+    #c69b4e 0%,
+    #f5dfb0 28%,
+    #d4af6a 50%,
+    #f9ebcb 72%,
+    #bd9144 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 9s ease-in-out infinite;
+}
+
+.text-gold-shimmer-dark {
+  background-image: linear-gradient(
+    110deg,
+    #825e21 0%,
+    #b98e3f 35%,
+    #77541c 65%,
+    #a87e34 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 10s ease-in-out infinite;
+}
+
+/* Gentle floating motion for botanical corners & hanging lanterns */
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(1.1deg);
+  }
+}
+
+@keyframes gentleSway {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 7.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-gentle-float-delayed {
+  animation: gentleFloat 8.8s ease-in-out 1.4s infinite;
+  will-change: transform;
+}
+
+.animate-gentle-sway {
+  transform-origin: top center;
+  animation: gentleSway 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Subtle velvet navy texture pattern using layered radial glows */
+.royal-navy-backdrop {
+  background-color: #071324;
+  background-image:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(212, 175, 106, 0.11), transparent 72%),
+    radial-gradient(ellipse 55% 40% at 15% 50%, rgba(22, 49, 86, 0.48), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 85% 60%, rgba(19, 43, 76, 0.42), transparent 70%);
+}
+
+/* Cotton-rag ivory parchment surface for Page 2 */
+.ivory-parchment {
+  background-color: #faf6ee;
+  background-image:
+    radial-gradient(circle at 20% 18%, rgba(212, 175, 106, 0.08), transparent 52%),
+    radial-gradient(circle at 80% 82%, rgba(212, 175, 106, 0.09), transparent 52%),
+    linear-gradient(180deg, #fcf9f3 0%, #f8f2e6 50%, #fbf7ef 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .text-gold-shimmer,
+  .text-gold-shimmer-dark,
+  .animate-gentle-float,
+  .animate-gentle-float-delayed,
+  .animate-gentle-sway {
+    animation: none;
+  }
+}
