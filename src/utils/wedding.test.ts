@@ -20,6 +20,11 @@ test('WEDDING_DETAILS preserves exact names, date, venue, and blessings copy', (
     'Your presence will make our celebration even more special. We warmly invite you and your family to join us and bless the couple as they begin their beautiful journey together.',
   );
   assert.equal(WEDDING_DETAILS.blessingsFamilies, 'The Families of Suvarna & Ajay.');
+  assert.equal(WEDDING_DETAILS.coverImagePath, '/assets/suvarna-ajay-cover.jpg');
+  assert.equal(
+    WEDDING_DETAILS.couplePortraitPath,
+    '/assets/suvarna-ajay-portrait-graded.jpg',
+  );
 });
 
 test('getCountdownParts calculates upcoming days, hours, minutes, and seconds accurately', () => {

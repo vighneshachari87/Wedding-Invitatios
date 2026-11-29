@@ -18,6 +18,7 @@ export interface WeddingDetails {
   venueLocation: string;
   fullVenueAddress: string;
   coverImagePath: string;
+  couplePortraitPath: string;
   blessingsParagraph: string;
   blessingsSignOff: string;
   blessingsFamilies: string;
@@ -48,8 +49,8 @@ export const WEDDING_DETAILS: WeddingDetails = {
   venueLocation: 'Honavara Tq, Kelaginur Village.',
   fullVenueAddress:
     'Okkaligara Sabha Bhavana, Honavara Tq, Kelaginur Village, Karnataka',
-  coverImagePath:
-    '/assets/aistudio/WhatsApp_Image_2026-11-27_at_10.29.24_PM_c0c76a5b.jpeg',
+  coverImagePath: '/assets/suvarna-ajay-cover.jpg',
+  couplePortraitPath: '/assets/suvarna-ajay-portrait-graded.jpg',
   blessingsParagraph:
     'Your presence will make our celebration even more special. We warmly invite you and your family to join us and bless the couple as they begin their beautiful journey together.',
   blessingsSignOff: 'With love, gratitude and warm regards,',

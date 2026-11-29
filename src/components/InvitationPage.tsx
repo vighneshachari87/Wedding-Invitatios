@@ -92,7 +92,7 @@ export function InvitationPage({
                 presence to celebrate the auspicious wedding ceremony of
               </p>
 
-              {/* Grand Calligraphic Names Lockup */}
+              {/* Grand Editorial Names Lockup */}
               <Reveal
                 delayMs={100}
                 className="my-6 sm:my-7 flex flex-col items-center"
@@ -101,7 +101,7 @@ export function InvitationPage({
                   <span className="font-serif-editorial italic text-xl sm:text-2xl text-[#6E5324]">
                     {WEDDING_DETAILS.brideTitle}
                   </span>
-                  <h2 className="font-script text-gold-shimmer-dark text-6xl sm:text-7xl md:text-[5.25rem] leading-[1.1] px-2">
+                  <h2 className="font-serif-editorial font-semibold tracking-[0.04em] text-gold-shimmer-dark text-5xl sm:text-6xl md:text-[4.25rem] leading-[1.12] px-2">
                     {WEDDING_DETAILS.brideName}
                   </h2>
                   <span className="font-display text-xs sm:text-sm tracking-[0.16em] text-[#4E5C70]">
@@ -109,9 +109,9 @@ export function InvitationPage({
                   </span>
                 </div>
 
-                <div className="my-3 flex items-center gap-4 text-[#A47D36]">
+                <div className="my-2.5 flex items-center gap-4 text-[#A47D36]">
                   <span className="h-px w-12 sm:w-20 bg-[#B89149]/55" aria-hidden="true" />
-                  <span className="font-script text-3xl sm:text-4xl leading-none">
+                  <span className="font-serif-editorial italic text-2xl sm:text-3xl leading-none">
                     &amp;
                   </span>
                   <span className="h-px w-12 sm:w-20 bg-[#B89149]/55" aria-hidden="true" />
@@ -121,7 +121,7 @@ export function InvitationPage({
                   <span className="font-serif-editorial italic text-xl sm:text-2xl text-[#6E5324]">
                     {WEDDING_DETAILS.groomTitle}
                   </span>
-                  <span className="font-script text-gold-shimmer-dark text-6xl sm:text-7xl md:text-[5.25rem] leading-[1.1] px-2">
+                  <span className="font-serif-editorial font-semibold tracking-[0.04em] text-gold-shimmer-dark text-5xl sm:text-6xl md:text-[4.25rem] leading-[1.12] px-2">
                     {WEDDING_DETAILS.groomName}
                   </span>
                   <span className="font-display text-xs sm:text-sm tracking-[0.16em] text-[#4E5C70]">

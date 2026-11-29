@@ -7,6 +7,7 @@ import {
   getCountdownParts,
   type CountdownParts,
 } from '../utils/wedding';
+import { CoverArtwork } from './CoverArtwork';
 import { GoldenParticlesCanvas } from './GoldenParticlesCanvas';
 import {
   FloralCornerFiligree,
@@ -26,7 +27,6 @@ export function CoverPage({
   const [countdown, setCountdown] = useState<CountdownParts>(() =>
     getCountdownParts(new Date()),
   );
-  const [imageError, setImageError] = useState(false);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -76,28 +76,7 @@ export function CoverPage({
               {/* Double beveled champagne-gold folio mat */}
               <div className="relative border border-[#D4AF6A]/65 bg-[#0A192E] p-2.5 sm:p-3.5 shadow-[0_28px_72px_rgba(2,7,15,0.82)]">
                 <div className="relative border border-[#D4AF6A]/35 p-1">
-                  {imageError ? (
-                    <div className="flex aspect-[2/3] w-full flex-col items-center justify-center bg-[#0D1F38] px-6 text-center">
-                      <GaneshaEmblem className="mb-4 h-12 w-12 text-[#D4AF6A]" />
-                      <p className="font-display text-xs tracking-[0.22em] text-[#F2D9A0]">
-                        {WEDDING_DETAILS.invocation}
-                      </p>
-                      <p className="mt-4 font-script text-5xl text-[#F2D9A0]">
-                        {WEDDING_DETAILS.coupleDisplay}
-                      </p>
-                      <p className="mt-4 font-display text-xs tracking-[0.18em] text-[#E6DCC6]">
-                        {WEDDING_DETAILS.dateDisplay}
-                      </p>
-                    </div>
-                  ) : (
-                    <img
-                      src={WEDDING_DETAILS.coverImagePath}
-                      alt="Original Royal Wedding Invitation Cover of Suvarna and Ajay on Sunday 13th December 2026 at Okkaligara Sabha Bhavana, Honavara Tq, Kelaginur Village"
-                      referrerPolicy="no-referrer"
-                      onError={() => setImageError(true)}
-                      className="block w-full h-auto aspect-[2/3] object-cover"
-                    />
-                  )}
+                  <CoverArtwork />
                 </div>
               </div>
 
@@ -133,14 +112,14 @@ export function CoverPage({
               Royal Wedding Invitation
             </p>
 
-            <h1 className="mt-4 flex flex-col items-center leading-none">
-              <span className="font-script text-gold-shimmer text-6xl sm:text-7xl lg:text-[5.25rem] px-3 py-1">
+            <h1 className="mt-4 flex flex-col items-center leading-tight">
+              <span className="font-serif-editorial font-semibold tracking-[0.06em] text-gold-shimmer text-5xl sm:text-6xl lg:text-[4.25rem] px-3 py-0.5">
                 {WEDDING_DETAILS.brideName}
               </span>
               <span className="my-1 font-display text-lg sm:text-xl tracking-[0.25em] text-[#D4AF6A]">
                 &amp;
               </span>
-              <span className="font-script text-gold-shimmer text-6xl sm:text-7xl lg:text-[5.25rem] px-3 py-1">
+              <span className="font-serif-editorial font-semibold tracking-[0.06em] text-gold-shimmer text-5xl sm:text-6xl lg:text-[4.25rem] px-3 py-0.5">
                 {WEDDING_DETAILS.groomName}
               </span>
             </h1>

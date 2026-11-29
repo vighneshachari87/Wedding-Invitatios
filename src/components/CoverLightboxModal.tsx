@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { X } from 'lucide-react';
-import { WEDDING_DETAILS } from '../utils/wedding';
+import { CoverArtwork } from './CoverArtwork';
 
 interface CoverLightboxModalProps {
   open: boolean;
@@ -38,7 +38,7 @@ export function CoverLightboxModal({ open, onClose }: CoverLightboxModalProps) {
       onClick={onClose}
     >
       <div
-        className="relative max-h-[92vh] max-w-2xl border border-[#D4AF6A]/60 bg-[#071324] p-2 sm:p-3 shadow-[0_32px_90px_rgba(0,0,0,0.85)]"
+        className="relative max-h-[92vh] border border-[#D4AF6A]/60 bg-[#071324] p-2 sm:p-3 shadow-[0_32px_90px_rgba(0,0,0,0.85)]"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -50,11 +50,9 @@ export function CoverLightboxModal({ open, onClose }: CoverLightboxModalProps) {
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
 
-        <img
-          src={WEDDING_DETAILS.coverImagePath}
-          alt="Full resolution original wedding invitation cover of Suvarna and Ajay"
-          referrerPolicy="no-referrer"
-          className="block max-h-[85vh] w-auto object-contain"
+        <CoverArtwork
+          className="block h-[85vh] max-h-[85vh] w-auto aspect-[2/3]"
+          alt="Full resolution royal wedding invitation cover of Suvarna and Ajay"
         />
       </div>
     </div>
