@@ -53,7 +53,7 @@ export function InvitationPage({
       />
 
       {/* Archival Ivory Cotton-Paper Letterpress Folio */}
-      <Reveal className="relative mx-auto max-w-4xl ivory-parchment text-[#0C1A2E] shadow-[0_32px_90px_rgba(2,7,15,0.72)] p-2.5 sm:p-5 md:p-6">
+      <div className="relative mx-auto max-w-4xl ivory-parchment text-[#0C1A2E] shadow-[0_32px_90px_rgba(2,7,15,0.72)] p-2.5 sm:p-5 md:p-6">
         {/* Outer double antique-gold letterpress frame */}
         <div className="relative border border-[#B89149]/75 p-1.5 sm:p-2.5">
           <div className="relative border border-[#B89149]/35 px-4 py-8 sm:px-10 sm:py-11 md:px-14 md:py-12">
@@ -240,7 +240,7 @@ export function InvitationPage({
             </div>
           </div>
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }

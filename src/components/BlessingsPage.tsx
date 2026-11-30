@@ -95,7 +95,7 @@ export function BlessingsPage({ onReturnToCover }: BlessingsPageProps) {
 
       {/* Main Closing Sanctuary Enclosure */}
       <div className="relative z-10 mx-auto my-auto w-full max-w-5xl">
-        <Reveal className="relative border border-[#D4AF6A]/45 bg-[#0A182D]/92 p-2.5 sm:p-4 shadow-[0_28px_80px_rgba(2,7,15,0.75)]">
+        <div className="relative border border-[#D4AF6A]/45 bg-[#0A182D]/95 p-2.5 sm:p-4 shadow-[0_28px_80px_rgba(2,7,15,0.75)]">
           <div className="relative border border-[#D4AF6A]/25 px-4 py-8 sm:px-9 sm:py-11 md:px-12 md:py-12">
             {/* Delicate corner botanical filigree */}
             <div className="pointer-events-none absolute top-2 left-2 text-[#D4AF6A]/50">
@@ -199,7 +199,7 @@ export function BlessingsPage({ onReturnToCover }: BlessingsPageProps) {
               </div>
             </div>
           </div>
-        </Reveal>
+        </div>
       </div>
 
       {/* Royal Indian Mandapa Frieze & Monogram Footer */}

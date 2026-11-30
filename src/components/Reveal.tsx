@@ -20,6 +20,7 @@ export function Reveal({
 }: RevealProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [visible, setVisible] = useState(false);
+  const [settled, setSettled] = useState(false);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -28,6 +29,7 @@ export function Reveal({
 
     if (prefersReducedMotion) {
       setVisible(true);
+      setSettled(true);
       return;
     }
 
@@ -41,6 +43,7 @@ export function Reveal({
     const node = ref.current;
     if (!node || typeof IntersectionObserver === 'undefined') {
       setVisible(true);
+      setSettled(true);
       return;
     }
 
@@ -67,13 +70,25 @@ export function Reveal({
     return () => observer.disconnect();
   }, [immediate]);
 
+  useEffect(() => {
+    if (!visible || settled) return;
+    const timer = window.setTimeout(() => {
+      setSettled(true);
+    }, 900 + delayMs);
+    return () => window.clearTimeout(timer);
+  }, [visible, settled, delayMs]);
+
   return (
     <div
       ref={ref}
-      style={delayMs > 0 ? { transitionDelay: `${delayMs}ms` } : undefined}
-      className={`transition-[opacity,transform] duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
-      } ${className}`}
+      style={!settled && delayMs > 0 ? { transitionDelay: `${delayMs}ms` } : undefined}
+      className={
+        settled
+          ? className
+          : `transition-[opacity,transform] duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+              visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
+            } ${className}`
+      }
     >
       {children}
     </div>
