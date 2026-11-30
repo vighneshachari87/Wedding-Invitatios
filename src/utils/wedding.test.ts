@@ -10,10 +10,14 @@ import {
   resolveAssetPath,
 } from './wedding';
 
-test('resolveAssetPath builds valid URLs for both root and GitHub Pages subpaths', () => {
+test('resolveAssetPath builds valid URLs for root, relative, and GitHub Pages subpaths', () => {
   assert.equal(
     resolveAssetPath('assets/suvarna-ajay-cover.jpg', '/'),
     '/assets/suvarna-ajay-cover.jpg',
+  );
+  assert.equal(
+    resolveAssetPath('assets/suvarna-ajay-cover.jpg', './'),
+    './assets/suvarna-ajay-cover.jpg',
   );
   assert.equal(
     resolveAssetPath('/assets/suvarna-ajay-cover.jpg', '/Wedding-Invitation-/'),

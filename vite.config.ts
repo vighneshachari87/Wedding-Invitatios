@@ -5,12 +5,17 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 export default defineConfig(({command}) => {
-  // Use the GitHub Pages repository subpath for all production builds and previews.
-  // Keep '/' only when running inside the AI Studio live dev server (DISABLE_HMR=true).
+  // Support all hosting targets without breaking any environment:
+  // - GitHub Actions / explicit VITE_BASE_PATH -> '/Wedding-Invitation-/'
+  // - Local / AI Studio dev server -> '/'
+  // - AI Studio Published & portable static builds -> './' (works at '/' and subpaths)
   const base =
-    command === 'serve' && process.env.DISABLE_HMR === 'true'
-      ? '/'
-      : '/Wedding-Invitation-/';
+    process.env.VITE_BASE_PATH ??
+    (process.env.GITHUB_ACTIONS === 'true'
+      ? '/Wedding-Invitation-/'
+      : command === 'serve'
+        ? '/'
+        : './');
 
   return {
     base,

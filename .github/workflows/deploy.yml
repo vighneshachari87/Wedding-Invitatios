@@ -37,6 +37,8 @@ jobs:
           fi
 
       - name: Build production bundle
+        env:
+          VITE_BASE_PATH: /Wedding-Invitation-/
         run: npm run build
 
       - name: Ensure SPA fallback and disable Jekyll
