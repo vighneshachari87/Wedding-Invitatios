@@ -44,6 +44,12 @@ export function Reveal({
       return;
     }
 
+    const rect = node.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.98 && rect.bottom > 0) {
+      setVisible(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -54,7 +60,7 @@ export function Reveal({
           }
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' },
+      { threshold: 0.01, rootMargin: '0px 0px 40px 0px' },
     );
 
     observer.observe(node);

@@ -31,7 +31,7 @@ export function NavigationBar({
             : 'bg-gradient-to-b from-[#071324]/85 to-transparent border-b border-transparent'
         }`}
       >
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-1.5 min-[380px]:gap-2 sm:gap-4 px-2.5 min-[380px]:px-3 sm:px-6 lg:px-8">
           {/* Zone 1: Single-element royal wordmark */}
           <a
             href="#cover"
@@ -40,7 +40,7 @@ export function NavigationBar({
               onNavigate('cover');
             }}
             aria-label={WEDDING_DETAILS.coupleDisplay}
-            className="font-display text-xs sm:text-base tracking-[0.16em] sm:tracking-[0.18em] text-[#F2D9A0] hover:text-[#FAF6EE] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF6A] rounded-sm px-0.5"
+            className="font-display text-[11px] min-[380px]:text-xs sm:text-base tracking-[0.1em] min-[380px]:tracking-[0.16em] sm:tracking-[0.18em] text-[#F2D9A0] hover:text-[#FAF6EE] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF6A] rounded-sm px-0.5"
           >
             <span className="sm:hidden">S &amp; A</span>
             <span className="hidden sm:inline">{WEDDING_DETAILS.coupleDisplay}</span>
@@ -49,7 +49,7 @@ export function NavigationBar({
           {/* Zone 2: Clean single-line chapter navigation */}
           <nav
             aria-label="Wedding invitation sections"
-            className="flex items-center gap-3 sm:gap-8"
+            className="flex items-center gap-2 min-[380px]:gap-3 sm:gap-8"
           >
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
@@ -62,7 +62,7 @@ export function NavigationBar({
                     e.preventDefault();
                     onNavigate(item.id);
                   }}
-                  className={`relative py-2 font-display text-[10px] sm:text-xs tracking-[0.1em] sm:tracking-[0.16em] uppercase transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF6A] rounded-sm ${
+                  className={`relative py-2 font-display text-[9.5px] min-[380px]:text-[10px] sm:text-xs tracking-[0.06em] min-[380px]:tracking-[0.1em] sm:tracking-[0.16em] uppercase transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF6A] rounded-sm ${
                     isActive
                       ? 'text-[#F2D9A0]'
                       : 'text-[#C8D0DC]/80 hover:text-[#FAF6EE]'
@@ -85,7 +85,7 @@ export function NavigationBar({
             <button
               type="button"
               onClick={onSaveDate}
-              className="inline-flex items-center gap-1.5 rounded-sm border border-[#D4AF6A]/65 bg-[#D4AF6A]/10 px-2.5 py-1.5 sm:px-4 sm:py-2 font-display text-[10px] sm:text-[11px] tracking-[0.12em] sm:tracking-[0.14em] uppercase text-[#F5DFAF] hover:bg-[#D4AF6A]/22 hover:border-[#F2D9A0] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF6A]"
+              className="inline-flex items-center gap-1 min-[380px]:gap-1.5 rounded-sm border border-[#D4AF6A]/65 bg-[#D4AF6A]/10 px-2 min-[380px]:px-2.5 py-1.5 sm:px-4 sm:py-2 font-display text-[9.5px] min-[380px]:text-[10px] sm:text-[11px] tracking-[0.08em] min-[380px]:tracking-[0.12em] sm:tracking-[0.14em] uppercase text-[#F5DFAF] hover:bg-[#D4AF6A]/22 hover:border-[#F2D9A0] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF6A]"
             >
               {calendarSaved ? (
                 <>

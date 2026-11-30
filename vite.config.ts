@@ -4,8 +4,16 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({command}) => {
+  // Use the GitHub Pages repository subpath for all production builds and previews.
+  // Keep '/' only when running inside the AI Studio live dev server (DISABLE_HMR=true).
+  const base =
+    command === 'serve' && process.env.DISABLE_HMR === 'true'
+      ? '/'
+      : '/Wedding-Invitation-/';
+
   return {
+    base,
     plugins: [
       react(),
       tailwindcss(),

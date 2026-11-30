@@ -60,7 +60,7 @@ export function BlessingsPage({ onReturnToCover }: BlessingsPageProps) {
     <section
       id="blessings"
       aria-label="Blessings and Thank You"
-      className="royal-navy-backdrop relative min-h-screen w-full scroll-mt-14 overflow-hidden pt-20 pb-10 sm:pt-24 sm:pb-12 px-4 sm:px-8 lg:px-12 flex flex-col justify-between"
+      className="royal-navy-backdrop relative min-h-screen min-h-dvh w-full scroll-mt-14 overflow-hidden pt-20 pb-10 sm:pt-24 sm:pb-12 px-3 sm:px-8 lg:px-12 flex flex-col justify-between"
     >
       {/* Top golden hairline transition */}
       <div
@@ -95,20 +95,20 @@ export function BlessingsPage({ onReturnToCover }: BlessingsPageProps) {
 
       {/* Main Closing Sanctuary Enclosure */}
       <div className="relative z-10 mx-auto my-auto w-full max-w-5xl">
-        <Reveal className="relative border border-[#D4AF6A]/45 bg-[#0A182D]/92 p-3 sm:p-4 shadow-[0_28px_80px_rgba(2,7,15,0.75)]">
-          <div className="relative border border-[#D4AF6A]/25 px-5 py-9 sm:px-9 sm:py-11 md:px-12 md:py-12">
+        <Reveal className="relative border border-[#D4AF6A]/45 bg-[#0A182D]/92 p-2.5 sm:p-4 shadow-[0_28px_80px_rgba(2,7,15,0.75)]">
+          <div className="relative border border-[#D4AF6A]/25 px-4 py-8 sm:px-9 sm:py-11 md:px-12 md:py-12">
             {/* Delicate corner botanical filigree */}
             <div className="pointer-events-none absolute top-2 left-2 text-[#D4AF6A]/50">
-              <FloralCornerFiligree className="w-14 h-14 sm:w-20 sm:h-20" />
+              <FloralCornerFiligree className="w-11 h-11 sm:w-20 sm:h-20" />
             </div>
             <div className="pointer-events-none absolute top-2 right-2 text-[#D4AF6A]/50">
-              <FloralCornerFiligree className="w-14 h-14 sm:w-20 sm:h-20 -scale-x-100" />
+              <FloralCornerFiligree className="w-11 h-11 sm:w-20 sm:h-20 -scale-x-100" />
             </div>
             <div className="pointer-events-none absolute bottom-2 left-2 text-[#D4AF6A]/50">
-              <FloralCornerFiligree className="w-14 h-14 sm:w-20 sm:h-20 -scale-y-100" />
+              <FloralCornerFiligree className="w-11 h-11 sm:w-20 sm:h-20 -scale-y-100" />
             </div>
             <div className="pointer-events-none absolute bottom-2 right-2 text-[#D4AF6A]/50">
-              <FloralCornerFiligree className="w-14 h-14 sm:w-20 sm:h-20 -scale-x-100 -scale-y-100" />
+              <FloralCornerFiligree className="w-11 h-11 sm:w-20 sm:h-20 -scale-x-100 -scale-y-100" />
             </div>
 
             {/* Centered Royal Closing Heading */}
@@ -152,10 +152,10 @@ export function BlessingsPage({ onReturnToCover }: BlessingsPageProps) {
 
                 {/* Royal Monogram Lockup */}
                 <div className="mt-6 flex flex-col items-center">
-                  <p className="font-serif-editorial font-semibold tracking-[0.05em] text-gold-shimmer text-4xl sm:text-[2.75rem] px-3 py-1 leading-none">
+                  <p className="font-serif-editorial font-semibold tracking-[0.05em] text-gold-shimmer text-3xl min-[380px]:text-4xl sm:text-[2.75rem] px-3 py-1 leading-none">
                     {WEDDING_DETAILS.coupleDisplay}
                   </p>
-                  <p className="mt-2 font-display text-xs tracking-[0.26em] text-[#C6D0DF]">
+                  <p className="mt-2 font-display text-[11px] sm:text-xs tracking-[0.2em] sm:tracking-[0.26em] text-[#C6D0DF]">
                     {WEDDING_DETAILS.dateDisplay}
                   </p>
                   <p className="mt-1 font-serif-editorial text-base text-[#B6C2D4]">
@@ -164,11 +164,11 @@ export function BlessingsPage({ onReturnToCover }: BlessingsPageProps) {
                 </div>
 
                 {/* Quiet Closing Actions */}
-                <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
+                <div className="mt-7 flex w-full sm:w-auto flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-3 sm:gap-4">
                   <button
                     type="button"
                     onClick={handleShare}
-                    className="inline-flex items-center gap-2 border border-[#D4AF6A]/70 bg-[#D4AF6A]/12 px-6 py-3 font-display text-[11px] tracking-[0.18em] uppercase text-[#F5DFAF] hover:bg-[#D4AF6A]/24 hover:border-[#F2D9A0] transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF6A]"
+                    className="inline-flex w-full sm:w-auto items-center justify-center gap-2 border border-[#D4AF6A]/70 bg-[#D4AF6A]/12 px-6 py-3 font-display text-[11px] tracking-[0.18em] uppercase text-[#F5DFAF] hover:bg-[#D4AF6A]/24 hover:border-[#F2D9A0] transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF6A]"
                   >
                     {shareFeedback === 'idle' ? (
                       <>
@@ -190,7 +190,7 @@ export function BlessingsPage({ onReturnToCover }: BlessingsPageProps) {
                   <button
                     type="button"
                     onClick={onReturnToCover}
-                    className="inline-flex items-center gap-2 border border-[#D4AF6A]/35 px-6 py-3 font-display text-[11px] tracking-[0.18em] uppercase text-[#D6DFEC] hover:border-[#D4AF6A]/75 hover:text-[#FAF6EE] transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF6A]"
+                    className="inline-flex w-full sm:w-auto items-center justify-center gap-2 border border-[#D4AF6A]/35 px-6 py-3 font-display text-[11px] tracking-[0.18em] uppercase text-[#D6DFEC] hover:border-[#D4AF6A]/75 hover:text-[#FAF6EE] transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF6A]"
                   >
                     <ArrowUp className="h-3.5 w-3.5 text-[#D4AF6A]" aria-hidden="true" />
                     <span>Return to Cover</span>

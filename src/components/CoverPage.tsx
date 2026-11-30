@@ -39,7 +39,7 @@ export function CoverPage({
     <section
       id="cover"
       aria-label="Grand Wedding Cover"
-      className="royal-navy-backdrop relative min-h-screen w-full overflow-hidden pt-16 pb-12 sm:pt-20 sm:pb-16 flex flex-col justify-center"
+      className="royal-navy-backdrop relative min-h-screen min-h-dvh w-full overflow-hidden pt-16 pb-12 sm:pt-20 sm:pb-16 flex flex-col justify-center"
     >
       {/* Subtle ambient golden dust motes */}
       <GoldenParticlesCanvas />
@@ -102,35 +102,35 @@ export function CoverPage({
           >
             <GaneshaEmblem className="h-12 w-12 text-[#D4AF6A]" />
 
-            <p className="mt-3 font-display text-xs sm:text-[13px] tracking-[0.26em] text-[#F2D9A0]">
+            <p className="mt-3 font-display text-[11px] min-[380px]:text-xs sm:text-[13px] tracking-[0.16em] sm:tracking-[0.26em] text-[#F2D9A0]">
               {WEDDING_DETAILS.invocation}
             </p>
 
-            <OrnamentalDivider className="mt-4 w-56 sm:w-64 text-[#D4AF6A]" />
+            <OrnamentalDivider className="mt-4 w-48 sm:w-64 text-[#D4AF6A]" />
 
-            <p className="mt-6 font-display text-[11px] sm:text-xs tracking-[0.32em] uppercase text-[#C9D2DF]">
+            <p className="mt-6 font-display text-[11px] sm:text-xs tracking-[0.26em] sm:tracking-[0.32em] uppercase text-[#C9D2DF]">
               Royal Wedding Invitation
             </p>
 
             <h1 className="mt-4 flex flex-col items-center leading-tight">
-              <span className="font-serif-editorial font-semibold tracking-[0.06em] text-gold-shimmer text-5xl sm:text-6xl lg:text-[4.25rem] px-3 py-0.5">
+              <span className="font-serif-editorial font-semibold tracking-[0.06em] text-gold-shimmer text-4xl min-[380px]:text-5xl sm:text-6xl lg:text-[4.25rem] px-3 py-0.5">
                 {WEDDING_DETAILS.brideName}
               </span>
               <span className="my-1 font-display text-lg sm:text-xl tracking-[0.25em] text-[#D4AF6A]">
                 &amp;
               </span>
-              <span className="font-serif-editorial font-semibold tracking-[0.06em] text-gold-shimmer text-5xl sm:text-6xl lg:text-[4.25rem] px-3 py-0.5">
+              <span className="font-serif-editorial font-semibold tracking-[0.06em] text-gold-shimmer text-4xl min-[380px]:text-5xl sm:text-6xl lg:text-[4.25rem] px-3 py-0.5">
                 {WEDDING_DETAILS.groomName}
               </span>
             </h1>
 
-            <p className="mt-5 max-w-md font-serif-editorial italic text-lg sm:text-xl text-[#E8DFCE] leading-relaxed">
+            <p className="mt-5 max-w-md font-serif-editorial italic text-base min-[380px]:text-lg sm:text-xl text-[#E8DFCE] leading-relaxed">
               Two Hearts · One Beautiful Journey · Together Forever
             </p>
 
             {/* Hairline Date & Venue Summary */}
             <div className="mt-7 w-full max-w-md border-y border-[#D4AF6A]/30 py-4">
-              <p className="font-display text-sm sm:text-base tracking-[0.16em] text-[#F6E3B8]">
+              <p className="font-display text-xs min-[380px]:text-sm sm:text-base tracking-[0.14em] sm:tracking-[0.16em] text-[#F6E3B8]">
                 {WEDDING_DETAILS.dateDisplay}
               </p>
               <p className="mt-1.5 font-serif-editorial text-base sm:text-lg text-[#D8DFEA]">
@@ -151,11 +151,11 @@ export function CoverPage({
                     { value: formatTwoDigits(countdown.minutes), label: 'Minutes' },
                     { value: formatTwoDigits(countdown.seconds), label: 'Seconds' },
                   ].map((unit) => (
-                    <div key={unit.label} className="px-2">
-                      <p className="font-display text-2xl sm:text-3xl font-medium tabular-nums text-[#F5DFAF]">
+                    <div key={unit.label} className="px-1 sm:px-2">
+                      <p className="font-display text-xl min-[380px]:text-2xl sm:text-3xl font-medium tabular-nums text-[#F5DFAF]">
                         {unit.value}
                       </p>
-                      <p className="mt-1 font-display text-[10px] tracking-[0.2em] uppercase text-[#BCC7D6]">
+                      <p className="mt-1 font-display text-[9px] min-[380px]:text-[10px] tracking-[0.12em] sm:tracking-[0.2em] uppercase text-[#BCC7D6]">
                         {unit.label}
                       </p>
                     </div>

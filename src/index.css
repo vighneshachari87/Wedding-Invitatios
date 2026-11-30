@@ -29,10 +29,15 @@
     background-color: #071324;
     color: #f7f1e3;
     font-family: "Cormorant Garamond", Georgia, serif;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   body {
     overflow-x: clip;
+    max-width: 100%;
   }
 
   h1,

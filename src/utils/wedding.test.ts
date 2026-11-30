@@ -7,7 +7,23 @@ import {
   getActiveSectionId,
   getCountdownParts,
   getVenueMapsUrl,
+  resolveAssetPath,
 } from './wedding';
+
+test('resolveAssetPath builds valid URLs for both root and GitHub Pages subpaths', () => {
+  assert.equal(
+    resolveAssetPath('assets/suvarna-ajay-cover.jpg', '/'),
+    '/assets/suvarna-ajay-cover.jpg',
+  );
+  assert.equal(
+    resolveAssetPath('/assets/suvarna-ajay-cover.jpg', '/Wedding-Invitation-/'),
+    '/Wedding-Invitation-/assets/suvarna-ajay-cover.jpg',
+  );
+  assert.equal(
+    resolveAssetPath('assets/suvarna-ajay-portrait-graded.jpg', '/Wedding-Invitation-'),
+    '/Wedding-Invitation-/assets/suvarna-ajay-portrait-graded.jpg',
+  );
+});
 
 test('WEDDING_DETAILS preserves exact names, date, venue, and blessings copy', () => {
   assert.equal(WEDDING_DETAILS.brideName, 'Suvarna');

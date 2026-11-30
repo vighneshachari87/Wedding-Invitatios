@@ -24,6 +24,26 @@ export interface WeddingDetails {
   blessingsFamilies: string;
 }
 
+export function resolveAssetPath(
+  assetPath: string,
+  baseUrl?: string,
+): string {
+  const runtimeBase =
+    typeof baseUrl === 'string'
+      ? baseUrl
+      : typeof import.meta !== 'undefined' &&
+          typeof import.meta.env !== 'undefined' &&
+          typeof import.meta.env.BASE_URL === 'string'
+        ? import.meta.env.BASE_URL
+        : '/';
+
+  const normalizedBase = runtimeBase.endsWith('/')
+    ? runtimeBase
+    : `${runtimeBase}/`;
+  const normalizedAsset = assetPath.replace(/^\/+/, '');
+  return `${normalizedBase}${normalizedAsset}`;
+}
+
 export const WEDDING_DETAILS: WeddingDetails = {
   invocation: '|| Sri Ganeshaya Namaha ||',
   brideTitle: 'Smt.',
@@ -49,8 +69,8 @@ export const WEDDING_DETAILS: WeddingDetails = {
   venueLocation: 'Honavara Tq, Kelaginur Village.',
   fullVenueAddress:
     'Okkaligara Sabha Bhavana, Honavara Tq, Kelaginur Village, Karnataka',
-  coverImagePath: '/assets/suvarna-ajay-cover.jpg',
-  couplePortraitPath: '/assets/suvarna-ajay-portrait-graded.jpg',
+  coverImagePath: resolveAssetPath('assets/suvarna-ajay-cover.jpg'),
+  couplePortraitPath: resolveAssetPath('assets/suvarna-ajay-portrait-graded.jpg'),
   blessingsParagraph:
     'Your presence will make our celebration even more special. We warmly invite you and your family to join us and bless the couple as they begin their beautiful journey together.',
   blessingsSignOff: 'With love, gratitude and warm regards,',
